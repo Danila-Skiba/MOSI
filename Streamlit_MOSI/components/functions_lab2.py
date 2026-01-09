@@ -11,7 +11,7 @@ def gcd(a,b):
 #Расширенный алгоритм Евклида+ поиск обратного
 def gcd_ext(a,b):
     if gcd(a,b)!=1:
-        return
+        return None
     if b ==0:
         return 1,0
     else:
@@ -21,6 +21,8 @@ def gcd_ext(a,b):
         return x,y
     
 def gcd_ext_rev(a, b):
+    if gcd_ext(a,b) == None:
+        return None
     a_rev, _ = gcd_ext(a,b)
     if  a_rev< 0:
         a_rev+=b
@@ -123,4 +125,6 @@ def hack_message(text:str):
                 st.code(body=res if res else 'Система сравнений не имеет решений')
                 file.write(res)
                 time.sleep(1.3)
+
+
 
